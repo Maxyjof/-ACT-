@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 2
+  tags: []
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - Player
+  - Water
+  - UI
+  - Map
+  - Enemy
+  - Entity
+  - Detection
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Background
+    uniqueID: 3701996289
+    locked: 0
+  - name: Middle
+    uniqueID: 1758817335
+    locked: 0
+  - name: Entity
+    uniqueID: 3380291435
+    locked: 0
+  - name: Enemy
+    uniqueID: 3392639943
+    locked: 0
+  - name: Player
+    uniqueID: 2360404595
+    locked: 0
+  - name: Foreground
+    uniqueID: 3799308251
+    locked: 0
+  - name: Top
+    uniqueID: 3857741357
+    locked: 0
+  - name: Lighting
+    uniqueID: 759481973
+    locked: 0
+  - name: UI
+    uniqueID: 2740964749
+    locked: 0
