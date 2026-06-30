@@ -6,8 +6,9 @@ namespace Game.Player
 {
     public class PlayerController : MonoBehaviour
     {
-        public PlayerStateMachine StateMachine => _stateMachine;
+        public PlayerStateMachine StateMachine { get; private set; }
         public PlayerInputController InputController { get; private set; }
+        public PlayerCommandBufferController CommandBuffer { get; private set; }
         public PlayerHealthController HealthController { get; private set; }
         public PlayerMoveController MoveController { get; private set; }
         public PlayerAnimationController AniController { get; private set; }
@@ -20,21 +21,21 @@ namespace Game.Player
         public float MaxHealth => HealthController.MaxHealth;
         public float CurrentHealth => HealthController.CurrentHealth;
 
-        [SerializeField] private PlayerStateMachine _stateMachine;
         [SerializeField] private BoxColliderDetection2D _groundDetection;
 
         private void Start()
         {
             InputController = GetComponent<PlayerInputController>();
+            CommandBuffer = GetComponent<PlayerCommandBufferController>();
             HealthController = GetComponent<PlayerHealthController>();
             MoveController = GetComponent<PlayerMoveController>();
             AniController = GetComponent<PlayerAnimationController>();
 
-            _stateMachine = new PlayerStateMachine(this);
+            StateMachine = new PlayerStateMachine(this);
         }
 
-        private void Update() { _stateMachine.OnUpdate(); }
+        private void Update() { StateMachine.OnUpdate(); }
 
-        private void FixedUpdate() { _stateMachine.OnFixedUpdate(); }
+        private void FixedUpdate() { StateMachine.OnFixedUpdate(); }
     }
 }

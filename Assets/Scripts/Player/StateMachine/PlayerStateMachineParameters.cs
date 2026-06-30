@@ -32,5 +32,9 @@ namespace Game.Player
         public bool IsUp;
         public bool IsDown;
         public bool IsJumpPreInput;
+        
+        //环境参数
+        public bool IsGrounded;
+        public bool IsAirborne;
     }
 }

@@ -4,9 +4,10 @@ using UnityEngine;
 
 namespace Game.Player
 {
+    [Serializable]
     public class PlayerStateBase
     {
-        public PlayerStateMachineParameters Parameters;
+        [NonSerialized] public PlayerStateMachineParameters Parameters;
         public PlayerStateMachine StateMachine => Parameters.StateMachine;
         public PlayerStateBase CurrentState => StateMachine.CurrentState;
 
@@ -15,6 +16,10 @@ namespace Game.Player
         public PlayerHealthController HealthController => Parameters.HealthController;
         public PlayerMoveController MoveController => Parameters.MoveController;
         public PlayerAnimationController AniController => Parameters.AniController;
+
+        public StateTransitionRule[] TransitionRules => _TransitionRules;
+
+        [SerializeField] private StateTransitionRule[] _TransitionRules;
 
         protected void ChangeState(PlayerStateBase newState) { Parameters.StateMachine.ChangeState(newState); }
         protected void ApplyGravity() { MoveController.AddVelocityY(PlayerController.Gravity); }
@@ -28,39 +33,13 @@ namespace Game.Player
                 HealthController.HealthBar.localScale.z);
         }
 
-        public virtual void OnEnter()
-        {
-            InputController.OnPlayerIdle += OnIdle;
-            InputController.OnPlayerMove += OnMove;
-            InputController.OnPlayerUp += OnUp;
-            InputController.OnPlayerUpCancel += OnUpCancel;
-            InputController.OnPlayerDefense += OnDefense;
-            InputController.OnPlayerDefenseCancel += OnDefenseCancel;
-            InputController.OnMeleePlayerAttack += OnMeleeAttack;
-            InputController.OnPlayerJump += OnJump;
-            InputController.OnPlayerDash += OnDash;
-            InputController.OnPlayerSkillAttack += OnSkillAttack;
-            InputController.OnPlayerUltimate += OnUltimate;
-        }
+        public virtual void OnEnter() { }
 
         public virtual void OnUpdate() { }
 
         public virtual void OnFixedUpdate() { }
 
-        public virtual void OnExit()
-        {
-            InputController.OnPlayerIdle -= OnIdle;
-            InputController.OnPlayerMove -= OnMove;
-            InputController.OnPlayerUp -= OnUp;
-            InputController.OnPlayerUpCancel -= OnUpCancel;
-            InputController.OnPlayerDefense -= OnDefense;
-            InputController.OnPlayerDefenseCancel -= OnDefenseCancel;
-            InputController.OnMeleePlayerAttack -= OnMeleeAttack;
-            InputController.OnPlayerJump -= OnJump;
-            InputController.OnPlayerDash -= OnDash;
-            InputController.OnPlayerSkillAttack -= OnSkillAttack;
-            InputController.OnPlayerUltimate -= OnUltimate;
-        }
+        public virtual void OnExit() { }
 
         public void ResetState() { StateMachine.ResetState(); }
 

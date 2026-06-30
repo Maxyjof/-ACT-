@@ -62,7 +62,6 @@
     <Compile Include="Assets\Scripts\Player\StateMachine\State\PlayerStateDash.cs" />
     <Compile Include="Assets\Scripts\Enemy\StateMachine\State\EnemyStateDoublePunch.cs" />
     <Compile Include="Assets\Scripts\Player\StateMachine\State\StateGround\PlayerStateMove.cs" />
-    <Compile Include="Assets\Scripts\Player\PlayerInputController.cs" />
     <Compile Include="Assets\Scripts\Player\StateMachine\State\PlayerStateGround.cs" />
     <Compile Include="Assets\Scripts\Player\StateMachine\State\PlayerStateGetHurt.cs" />
     <Compile Include="Assets\Scripts\Player\StateMachine\State\StateAir\PlayerStateAirAttack.cs" />
@@ -70,6 +69,7 @@
     <Compile Include="Assets\Scripts\EventBus\Events\Player\OnPlayerMeleeAttackEvent.cs" />
     <Compile Include="Assets\Scripts\EventBus\Events\Player\OnPlayerUpEvent.cs" />
     <Compile Include="Assets\Scripts\Player\StateMachine\State\PlayerStateAttack.cs" />
+    <Compile Include="Assets\Scripts\Player\Input\PlayerInputController.cs" />
     <Compile Include="Assets\Scripts\EventBus\Events\Player\OnPlayerJumpEvent.cs" />
     <Compile Include="Assets\Scripts\Enemy\StateMachine\State\EnemyStatePunch.cs" />
     <Compile Include="Assets\Scripts\Enemy\EnemyAnimatorEventReceiver.cs" />
@@ -80,16 +80,20 @@
     <Compile Include="Assets\Scripts\Enemy\StateMachine\State\EnemyStateGetHurt.cs" />
     <Compile Include="Assets\Scripts\Enemy\StateMachine\State\EnemyStateIdle.cs" />
     <Compile Include="Assets\Scripts\EventBus\Events\Player\OnPlayerDefenseCancelEvent.cs" />
+    <Compile Include="Assets\Scripts\Player\StateMachine\Transition\StateTransitionCondition.cs" />
     <Compile Include="Assets\Scripts\EventBus\Events\Player\OnPlayerDashEvent.cs" />
     <Compile Include="Assets\Scripts\Enemy\StateMachine\EnemyStateMachineParameters.cs" />
     <Compile Include="Assets\Scripts\Player\PlayerAnimationController.cs" />
     <Compile Include="Assets\Scripts\EventBus\Events\Player\OnPlayerSkillAttackEvent.cs" />
+    <Compile Include="Assets\Scripts\Player\Input\PlayerCommandBufferController.cs" />
     <Compile Include="Assets\Scripts\Player\StateMachine\State\PlayerStateDead.cs" />
     <Compile Include="Assets\Scripts\Enemy\EnemyHealthController.cs" />
     <Compile Include="Assets\Scripts\Player\StateMachine\State\StateAir\PlayerStateFall.cs" />
     <Compile Include="Assets\Scripts\Enemy\EnemyMoveController.cs" />
     <Compile Include="Assets\Scripts\EventBus\Events\Player\OnPlayerUpCancelEvent.cs" />
     <Compile Include="Assets\Scripts\Enemy\StateMachine\EnemyStateMachine.cs" />
+    <Compile Include="Assets\Scripts\Player\Input\PlayerCommand.cs" />
+    <Compile Include="Assets\Scripts\Player\StateMachine\Transition\StateTransitionRule.cs" />
     <Compile Include="Assets\Scripts\Player\StateMachine\State\StateAttack\PlayerStateMeleeAttack_1.cs" />
     <Compile Include="Assets\Scripts\Enemy\StateMachine\State\EnemyStateMove.cs" />
     <Compile Include="Assets\Scripts\Player\StateMachine\State\StateGround\PlayerStateIdle.cs" />
